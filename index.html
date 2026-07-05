@@ -1,0 +1,711 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Modern Marriage Biodata Maker</title>
+    
+    <style>
+        /* Core Framework Custom Properties Variables */
+        :root {
+            --primary-red: #e91e63;
+            --primary-dark-crimson: #a31545;
+            --royal-gold: #d4af37;
+            --bg-light-gray: #f8f9fa;
+            --input-focus-blue: #3b82f6;
+            --text-charcoal: #2d3748;
+            --card-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.05), 0 8px 10px -6px rgba(0, 0, 0, 0.05);
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-light-gray);
+            color: var(--text-charcoal);
+        }
+
+        /* App Navbar Header */
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: #ffffff;
+            padding: 16px 40px;
+            border-bottom: 1px solid #e2e8f0;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .logo {
+            font-size: 22px;
+            font-weight: 800;
+            color: #1a202c;
+            letter-spacing: -0.5px;
+        }
+
+        .logo span {
+            color: var(--primary-red);
+        }
+
+        .toggle-btn {
+            padding: 10px 20px;
+            border-radius: 20px;
+            font-weight: 600;
+            font-size: 14px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            border: 1px solid #cbd5e1;
+            background: #fff;
+            margin-left: 10px;
+        }
+
+        .toggle-btn.active {
+            background: #1a202c;
+            color: #fff;
+            border-color: #1a202c;
+        }
+
+        .premium-pill {
+            background: linear-gradient(135deg, var(--primary-red) 0%, #9c27b0 100%);
+            color: white !important;
+            border: none;
+            box-shadow: 0 4px 12px rgba(233, 30, 99, 0.3);
+        }
+
+        /* Master Layout Framework Container */
+        .app-container {
+            display: flex;
+            max-width: 1440px;
+            margin: 0 auto;
+            padding: 30px;
+            gap: 30px;
+        }
+
+        /* Form Panel Area Styling */
+        .form-scroll-area {
+            flex: 1;
+            max-width: 60%;
+            display: flex;
+            flex-direction: column;
+            gap: 24px;
+        }
+
+        .form-card {
+            background: #ffffff;
+            border-radius: 16px;
+            padding: 32px;
+            box-shadow: var(--card-shadow);
+            border: 1px solid #edf2f7;
+            position: relative;
+        }
+
+        .section-title {
+            font-size: 20px;
+            font-weight: 700;
+            margin-bottom: 24px;
+            color: #1a202c;
+        }
+
+        /* Form Control Utilities */
+        .input-group {
+            display: flex;
+            flex-direction: column;
+            margin-bottom: 20px;
+        }
+
+        .input-group label {
+            font-size: 13px;
+            font-weight: 600;
+            color: #4a5568;
+            margin-bottom: 8px;
+        }
+
+        .required { color: var(--primary-red); }
+
+        input[type="text"], input[type="date"], input[type="time"], select {
+            width: 100%;
+            padding: 14px 16px;
+            border: 1px solid #cbd5e1;
+            border-radius: 10px;
+            font-size: 15px;
+            outline: none;
+            color: #1a202c;
+            background-color: #fff;
+            transition: all 0.2s ease;
+        }
+
+        input:focus, select:focus {
+            border-color: var(--input-focus-blue);
+            box-shadow: 0 0 0 4px rgba(59, 130, 246, 0.15);
+        }
+
+        .grid-2 {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 16px;
+        }
+
+        /* Modern Dynamic Add/Remove Row Items Button */
+        .add-field-btn {
+            background: none;
+            border: none;
+            color: #3182ce;
+            font-weight: 600;
+            font-size: 14px;
+            cursor: pointer;
+            padding: 8px 0;
+            display: inline-block;
+            transition: color 0.2s;
+        }
+
+        .add-field-btn:hover { color: #2b6cb0; }
+
+        .dynamic-row-wrapper {
+            display: flex;
+            gap: 12px;
+            align-items: flex-end;
+            margin-bottom: 16px;
+        }
+
+        .delete-row-trash-icon {
+            background: #fff5f5;
+            border: 1px solid #fed7d7;
+            padding: 14px;
+            border-radius: 10px;
+            cursor: pointer;
+            color: #e53e3e;
+            font-weight: bold;
+        }
+
+        /* Premium Drawer Gate Layout styling */
+        .premium-locked-ui {
+            opacity: 0.5;
+            pointer-events: none;
+            background: #fafafa;
+            border: 2px dashed #cbd5e1;
+        }
+
+        .premium-badge-tag {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            background: gold;
+            padding: 4px 12px;
+            font-size: 11px;
+            font-weight: 700;
+            border-radius: 20px;
+        }
+
+        /* Interactive Sticky Floating Viewport Preview */
+        .preview-sticky-container {
+            flex: 1;
+            max-width: 40%;
+            position: sticky;
+            top: 100px;
+            height: calc(100vh - 140px);
+        }
+
+        .canvas-wrapper {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+            height: 100%;
+        }
+
+        /* Modern Floating Image Canvas Upload interface component box */
+        .photo-uploader-canvas {
+            border: 2px dashed #cbd5e1;
+            background: #edf2f7;
+            border-radius: 16px;
+            height: 180px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            cursor: pointer;
+            position: relative;
+            overflow: hidden;
+            transition: background 0.2s ease;
+        }
+
+        .photo-uploader-canvas:hover { background: #e2e8f0; }
+
+        .upload-icon {
+            font-size: 28px;
+            color: #718096;
+            margin-bottom: 4px;
+        }
+
+        .sub-text { font-size: 11px; color: #a0aec0; }
+
+        #photo-preview-render {
+            position: absolute;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background-size: cover;
+            background-position: center;
+            display: none;
+            z-index: 2;
+        }
+
+        /* Standard Visual Document Render Area Sheet Engine UI */
+        #biodata-paper-doc {
+            background: #ffffff;
+            border-radius: 4px;
+            box-shadow: 0 20px 25px -5px rgba(0,0,0,0.1);
+            flex: 1;
+            overflow-y: auto;
+            padding: 40px;
+            position: relative;
+            border: 12px solid #fff;
+        }
+
+        /* Base Framework Aesthetic Theme Rule variants mapping classes */
+        .base-free-theme {
+            border-image: linear-gradient(to bottom, #d4af37, #aa7c11) 20 !important;
+            background-color: #fffdf9 !important;
+        }
+
+        .base-royal-theme {
+            border-image: linear-gradient(to bottom, var(--primary-dark-crimson), #4a0014) 20 !important;
+            background-color: #fffbfa !important;
+        }
+
+        /* Document Typographic internal elements styles rules */
+        #god-head-wrapper {
+            text-align: center;
+            margin-bottom: 20px;
+        }
+
+        #god-avatar-icon {
+            width: 55px;
+            height: auto;
+            object-fit: contain;
+        }
+
+        #mantra-header-text {
+            font-size: 14px;
+            color: var(--primary-dark-crimson);
+            font-weight: 700;
+            margin-top: 4px;
+        }
+
+        .doc-main-title {
+            text-align: center;
+            font-size: 24px;
+            letter-spacing: 2px;
+            margin-bottom: 24px;
+            color: #1a202c;
+            border-bottom: 2px solid #edf2f7;
+            padding-bottom: 8px;
+        }
+
+        .doc-field-row {
+            margin-bottom: 12px;
+            font-size: 14px;
+            display: flex;
+        }
+
+        .doc-field-row strong {
+            width: 150px;
+            color: #4a5568;
+        }
+
+        .doc-divider {
+            border-top: 1px dashed var(--royal-gold);
+            margin: 20px 0;
+        }
+
+        .doc-sub-title {
+            font-size: 16px;
+            color: var(--primary-dark-crimson);
+            margin-bottom: 14px;
+            text-transform: uppercase;
+        }
+
+        /* Layout Watermark node rules injection */
+        #live-watermark-overlay {
+            position: absolute;
+            top: 50%; left: 50%;
+            transform: translate(-50%, -50%) rotate(-35deg);
+            font-size: 36px;
+            font-weight: 900;
+            color: rgba(0, 0, 0, 0.03);
+            white-space: nowrap;
+            pointer-events: none;
+            z-index: 1;
+        }
+
+        /* Master Download CTA Button row block wrapper */
+        .generate-btn {
+            width: 100%;
+            padding: 16px;
+            border-radius: 12px;
+            background: var(--primary-red);
+            color: white;
+            font-weight: 700;
+            font-size: 16px;
+            border: none;
+            cursor: pointer;
+            box-shadow: 0 4px 14px rgba(233, 30, 99, 0.4);
+        }
+    </style>
+</head>
+<body>
+
+    <nav class="navbar">
+        <div class="logo">biodatamaker<span>.app</span></div>
+        <div class="nav-right">
+            <button id="btn-free" class="toggle-btn active" onclick="switchVersion('free')">Free Version</button>
+            <button id="btn-paid" class="toggle-btn premium-pill" onclick="switchVersion('paid')">Create Premium (₹99)</button>
+        </div>
+    </nav>
+
+    <div class="app-container">
+        
+        <div class="form-scroll-area">
+            
+            <div class="form-card">
+                <h2 class="section-title">Personal Details</h2>
+                <div class="input-group">
+                    <label>Full Name <span class="required">*</span></label>
+                    <input type="text" id="name" placeholder="Enter full name" oninput="updatePreview('name', this.value)">
+                </div>
+                
+                <div class="grid-2">
+                    <div class="input-group">
+                        <label>Date of Birth <span class="required">*</span></label>
+                        <input type="date" id="dob" oninput="updatePreview('dob', this.value)">
+                    </div>
+                    <div class="input-group">
+                        <label>Time of Birth</label>
+                        <input type="time" id="tob" oninput="updatePreview('tob', this.value)">
+                    </div>
+                </div>
+
+                <div class="grid-2">
+                    <div class="input-group">
+                        <label>Rashi</label>
+                        <input type="text" id="rashi" placeholder="e.g. Leo (Simha)" oninput="updatePreview('rashi', this.value)">
+                    </div>
+                    <div class="input-group">
+                        <label>Nakshatra</label>
+                        <input type="text" id="nakshatra" placeholder="e.g. Magha" oninput="updatePreview('nakshatra', this.value)">
+                    </div>
+                </div>
+
+                <div class="grid-2">
+                    <div class="input-group">
+                        <label>Height</label>
+                        <input type="text" id="height" placeholder="e.g. 5ft 8in" oninput="updatePreview('height', this.value)">
+                    </div>
+                    <div class="input-group">
+                        <label>Gotra</label>
+                        <input type="text" id="gotra" placeholder="Enter Gotra" oninput="updatePreview('gotra', this.value)">
+                    </div>
+                </div>
+
+                <div class="grid-2">
+                    <div class="input-group">
+                        <label>Education / Degree</label>
+                        <input type="text" id="education" placeholder="e.g. B.Tech, MBA" oninput="updatePreview('education', this.value)">
+                    </div>
+                    <div class="input-group">
+                        <label>Occupation / Profession</label>
+                        <input type="text" id="job" placeholder="e.g. Software Engineer" oninput="updatePreview('job', this.value)">
+                    </div>
+                </div>
+
+                <div id="dynamic-personal-fields"></div>
+                <button type="button" class="add-field-btn" onclick="addCustomField('dynamic-personal-fields')">+ Add More Fields</button>
+            </div>
+
+            <div class="form-card">
+                <h2 class="section-title">Family Details</h2>
+                <div class="input-group">
+                    <label>Father's Name</label>
+                    <input type="text" id="father" placeholder="Enter father's name" oninput="updatePreview('father', this.value)">
+                </div>
+                <div class="input-group">
+                    <label>Mother's Name</label>
+                    <input type="text" id="mother" placeholder="Enter mother's name" oninput="updatePreview('mother', this.value)">
+                </div>
+                <div class="grid-2">
+                    <div class="input-group">
+                        <label>Brothers</label>
+                        <input type="text" id="brothers" placeholder="e.g. 1 Elder, 1 Younger" oninput="updatePreview('brothers', this.value)">
+                    </div>
+                    <div class="input-group">
+                        <label>Sisters</label>
+                        <input type="text" id="sisters" placeholder="e.g. None" oninput="updatePreview('sisters', this.value)">
+                    </div>
+                </div>
+                <div id="dynamic-family-fields"></div>
+                <button type="button" class="add-field-btn" onclick="addCustomField('dynamic-family-fields')">+ Add More Family Fields</button>
+            </div>
+
+            <div id="premium-options" class="form-card premium-locked-ui">
+                <div class="premium-badge-tag">👑 Premium Feature</div>
+                <h2 class="section-title">Royal Enhancements</h2>
+                
+                <div class="input-group">
+                    <label>Select Premium Font Style</label>
+                    <select id="font-select" onchange="changePremiumFont(this.value)">
+                        <option value="modern-serif">Traditional Classic Serif</option>
+                        <option value="royal-cursive">Elegant Script Cursive</option>
+                        <option value="cinzel-gold">Cinzel Luxury Bold</option>
+                    </select>
+                </div>
+
+                <div class="input-group">
+                    <label>Custom Security Watermark</label>
+                    <input type="text" id="watermark-input" placeholder="e.g. CONFIDENTIAL" oninput="updateWatermark(this.value)">
+                </div>
+
+                <div class="input-group">
+                    <label>Upload Bespoke Layout Template File</label>
+                    <input type="file" id="template-uploader" accept="image/*" onchange="loadCustomBackground(event)">
+                </div>
+            </div>
+
+            <div class="form-card submit-card">
+                <button id="main-action-btn" class="generate-btn" onclick="triggerDownload()">Download Free Document PDF</button>
+            </div>
+        </div>
+
+        <div class="preview-sticky-container">
+            <div class="canvas-wrapper">
+                
+                <div class="photo-uploader-canvas" onclick="document.getElementById('photo-file-input').click()">
+                    <input type="file" id="photo-file-input" accept="image/*" style="display:none" onchange="handlePhotoUpload(event)">
+                    <div id="uploader-placeholder-content">
+                        <div class="upload-icon">+</div>
+                        <p>Click here to add your photo<br><span class="sub-text">(Up to 20MB in size)</span></p>
+                    </div>
+                    <div id="photo-preview-render"></div>
+                </div>
+
+                <div id="biodata-paper-doc" class="base-free-theme">
+                    <div id="god-head-wrapper">
+                        <img id="god-avatar-icon" src="https://upload.wikimedia.org/wikipedia/commons/thumb/1/19/Ganesha_Basohli_miniature_circa_1730_dubia.jpg/320px-Ganesha_Basohli_miniature_circa_1730_dubia.jpg" alt="Auspicious Ganesha Logo">
+                        <div id="mantra-header-text">॥ श्री गणेशाय नमः ॥</div>
+                    </div>
+
+                    <h1 class="doc-main-title">BIODATA</h1>
+                    
+                    <div class="doc-content-body">
+                        <div class="doc-field-row" id="row-name"><strong>Name:</strong> <span class="val">—</span></div>
+                        <div class="doc-field-row" id="row-dob"><strong>Date of Birth:</strong> <span class="val">—</span></div>
+                        <div class="doc-field-row" id="row-tob"><strong>Time of Birth:</strong> <span class="val">—</span></div>
+                        <div class="doc-field-row" id="row-rashi"><strong>Rashi:</strong> <span class="val">—</span></div>
+                        <div class="doc-field-row" id="row-nakshatra"><strong>Nakshatra:</strong> <span class="val">—</span></div>
+                        <div class="doc-field-row" id="row-height"><strong>Height:</strong> <span class="val">—</span></div>
+                        <div class="doc-field-row" id="row-gotra"><strong>Gotra:</strong> <span class="val">—</span></div>
+                        <div class="doc-field-row" id="row-education"><strong>Education:</strong> <span class="val">—</span></div>
+                        <div class="doc-field-row" id="row-job"><strong>Occupation:</strong> <span class="val">—</span></div>
+                        
+                        <div class="doc-divider"></div>
+                        <h3 class="doc-sub-title">Family Profile</h3>
+                        
+                        <div class="doc-field-row" id="row-father"><strong>Father's Name:</strong> <span class="val">—</span></div>
+                        <div class="doc-field-row" id="row-mother"><strong>Mother's Name:</strong> <span class="val">—</span></div>
+                        <div class="doc-field-row" id="row-brothers"><strong>Brothers:</strong> <span class="val">—</span></div>
+                        <div class="doc-field-row" id="row-sisters"><strong>Sisters:</strong> <span class="val">—</span></div>
+                        
+                        <div id="preview-appended-fields"></div>
+                    </div>
+
+                    <div id="live-watermark-overlay"></div>
+                </div>
+
+            </div>
+        </div>
+
+    </div>
+
+    <script>
+        // Application Execution State tracking context
+        let currentAppMode = "free";
+        let customFieldsCount = 0;
+
+        /**
+         * Handle Realtime Synchronization Engine
+         */
+        function updatePreview(fieldId, elementValue) {
+            const targetRow = document.getElementById(`row-${fieldId}`);
+            if (targetRow) {
+                const targetSpan = targetRow.querySelector('.val');
+                if (targetSpan) {
+                    targetSpan.textContent = elementValue.trim() !== "" ? elementValue : "—";
+                }
+            }
+        }
+
+        /**
+         * Switch Core System Tier level operational behaviors
+         */
+        function switchVersion(selectedMode) {
+            const freeButtonNode = document.getElementById("btn-free");
+            const premiumButtonNode = document.getElementById("btn-paid");
+            const premiumOptionsDrawer = document.getElementById("premium-options");
+            const virtualPaperDoc = document.getElementById("biodata-paper-doc");
+            const actionSubmitBtn = document.getElementById("main-action-btn");
+            const godAssetWrapper = document.getElementById("god-head-wrapper");
+
+            if (selectedMode === "paid") {
+                let processPayment = confirm("Proceeding to secure checkout gateway terminal to pay ₹99 for Royal Premium License access?");
+                if (!processPayment) return;
+
+                currentAppMode = "paid";
+                freeButtonNode.classList.remove("active");
+                premiumButtonNode.classList.add("active");
+                
+                premiumOptionsDrawer.classList.remove("premium-locked-ui");
+                virtualPaperDoc.className = "base-royal-theme";
+                actionSubmitBtn.innerHTML = "👑 Generate HD Royal Biodata Document";
+                actionSubmitBtn.style.background = "linear-gradient(135deg, #d4af37 0%, #aa7c11 100%)";
+                actionSubmitBtn.style.boxShadow = "0 4px 14px rgba(170, 124, 17, 0.4)";
+            } else {
+                currentAppMode = "free";
+                premiumButtonNode.classList.remove("active");
+                freeButtonNode.classList.add("active");
+                
+                premiumOptionsDrawer.classList.add("premium-locked-ui");
+                virtualPaperDoc.className = "base-free-theme";
+                godAssetWrapper.style.display = "block"; 
+                actionSubmitBtn.innerHTML = "Download Free Document PDF";
+                actionSubmitBtn.style.background = "var(--primary-red)";
+            }
+        }
+
+        /**
+         * Append Custom Field Row nodes layout dynamically
+         */
+        function addCustomField(containerSectionId) {
+            customFieldsCount++;
+            const containerTargetElement = document.getElementById(containerSectionId);
+            
+            const inputRowWrapper = document.createElement("div");
+            inputRowWrapper.className = "dynamic-row-wrapper";
+            inputRowWrapper.id = `input-item-box-${customFieldsCount}`;
+            
+            inputRowWrapper.innerHTML = `
+                <div class="input-group" style="flex: 2; margin-bottom: 0;">
+                    <input type="text" placeholder="Field Name (e.g. Hobby)" id="lbl-custom-${customFieldsCount}" oninput="syncDynamicField(${customFieldsCount})">
+                </div>
+                <div class="input-group" style="flex: 3; margin-bottom: 0;">
+                    <input type="text" placeholder="Value Details" id="val-custom-${customFieldsCount}" oninput="syncDynamicField(${customFieldsCount})">
+                </div>
+                <button type="button" class="delete-row-trash-icon" onclick="removeCustomFieldRow(${customFieldsCount})">🗑️</button>
+            `;
+            
+            containerTargetElement.appendChild(inputRowWrapper);
+
+            const liveDocPreviewArea = document.getElementById("preview-appended-fields");
+            const previewLineItem = document.createElement("div");
+            previewLineItem.className = "doc-field-row";
+            previewLineItem.id = `preview-row-item-${customFieldsCount}`;
+            previewLineItem.innerHTML = `<strong class='dynamic-lbl'>New Field:</strong> <span class='dynamic-val'>—</span>`;
+            liveDocPreviewArea.appendChild(previewLineItem);
+        }
+
+        /**
+         * Handle dynamic changes to custom fields in real-time
+         */
+        function syncDynamicField(indexId) {
+            const labelInputValue = document.getElementById(`lbl-custom-${indexId}`).value;
+            const detailsInputValue = document.getElementById(`val-custom-${indexId}`).value;
+            
+            const targetPreviewRow = document.getElementById(`preview-row-item-${indexId}`);
+            if (targetPreviewRow) {
+                targetPreviewRow.querySelector('.dynamic-lbl').textContent = labelInputValue ? `${labelInputValue}:` : "Field:";
+                targetPreviewRow.querySelector('.dynamic-val').textContent = detailsInputValue ? detailsInputValue : "—";
+            }
+        }
+
+        /**
+         * Remove element instances out of rendering layout frames safely
+         */
+        function removeCustomFieldRow(indexId) {
+            document.getElementById(`input-item-box-${indexId}`)?.remove();
+            document.getElementById(`preview-row-item-${indexId}`)?.remove();
+        }
+
+        /**
+         * Update custom preview watermark text
+         */
+        function updateWatermark(text) {
+            if (currentAppMode !== "paid") return;
+            document.getElementById("live-watermark-overlay").textContent = text.toUpperCase();
+        }
+
+        /**
+         * Toggle premium typography rules configurations
+         */
+        function changePremiumFont(fontFamilyKey) {
+            if (currentAppMode !== "paid") return;
+            const documentPaperNode = document.getElementById("biodata-paper-doc");
+            
+            if (fontFamilyKey === "royal-cursive") {
+                documentPaperNode.style.fontFamily = "'Georgia', cursive, serif";
+            } else if (fontFamilyKey === "cinzel-gold") {
+                documentPaperNode.style.fontFamily = "'Times New Roman', serif";
+                documentPaperNode.style.fontWeight = "bold";
+            } else {
+                documentPaperNode.style.fontFamily = "sans-serif";
+            }
+        }
+
+        /**
+         * Convert user local profile image files to Base64 runtime object paths
+         */
+        function handlePhotoUpload(event) {
+            const clientSelectedFile = event.target.files[0];
+            if (clientSelectedFile) {
+                const filePipelineReader = new FileReader();
+                filePipelineReader.onload = function(e) {
+                    const previewLayerNode = document.getElementById("photo-preview-render");
+                    const structuralPlaceholderNode = document.getElementById("uploader-placeholder-content");
+                    
+                    previewLayerNode.style.backgroundImage = `url('${e.target.result}')`;
+                    previewLayerNode.style.display = "block";
+                    structuralPlaceholderNode.style.display = "none";
+                };
+                filePipelineReader.readAsDataURL(clientSelectedFile);
+            }
+        }
+
+        /**
+         * Read custom background images for premium users
+         */
+        function loadCustomBackground(event) {
+            if (currentAppMode !== "paid") return;
+            const uploadedBackgroundFile = event.target.files[0];
+            if (uploadedBackgroundFile) {
+                const filePipelineReader = new FileReader();
+                filePipelineReader.onload = function(e) {
+                    const virtualPaperDoc = document.getElementById("biodata-paper-doc");
+                    virtualPaperDoc.style.backgroundImage = `url('${e.target.result}')`;
+                    virtualPaperDoc.style.backgroundSize = "cover";
+                    
+                    document.getElementById("god-head-wrapper").style.display = "none";
+                };
+                filePipelineReader.readAsDataURL(uploadedBackgroundFile);
+            }
+        }
+
+        /**
+         * Run Export Compiler Command
+         */
+        function triggerDownload() {
+            alert("Compiling and packing details into target print media frame asset pipeline structure now...");
+            window.print();
+        }
+    </script>
+</body>
+</html>
